@@ -3108,6 +3108,10 @@
             border: 1px solid rgba(222, 222, 60, 0.55);
         }
 
+        .promo-popup-schedule + .promo-popup-label {
+            margin-top: 0.85rem;
+        }
+
         .promo-popup-label {
             margin: 0 0 0.7rem;
             font-size: 0.72rem;

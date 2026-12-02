@@ -72,7 +72,7 @@
         const promoPopupClose = document.getElementById('promoPopupClose');
         const promoPopupOverlay = document.getElementById('promoPopupOverlay');
         const bubbleHorarios = document.getElementById('bubbleHorarios');
-        const PROMO_POPUP_KEY = 'mnm-promo-popup-dic2026-vacacionales-4sesiones';
+        const PROMO_POPUP_KEY = 'mnm-promo-popup-dic2026-vacacionales-regular165';
 
         function cerrarPromoPopup() {
             if (!promoPopup) return;

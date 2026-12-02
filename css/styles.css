@@ -634,6 +634,28 @@
             white-space: nowrap;
         }
 
+        .pricing-prices {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .price-old,
+        .pricing-card li strong.price-old {
+            color: #8a8a8a;
+            font-weight: 600;
+            text-decoration: line-through;
+            white-space: nowrap;
+        }
+
+        .price-now,
+        .pricing-card li strong.price-now {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            white-space: nowrap;
+        }
+
         .pricing-note {
             margin-top: 1rem;
             font-size: 0.85rem;
@@ -3177,6 +3199,22 @@
         }
 
         .promo-popup-schedule li:last-child span {
+            color: var(--secondary-color);
+        }
+
+        .promo-popup-schedule li.promo-slot,
+        .promo-popup-schedule li.promo-slot:last-child {
+            background: var(--primary-color);
+            border-color: transparent;
+        }
+
+        .promo-popup-schedule li.promo-slot strong,
+        .promo-popup-schedule li.promo-slot:last-child strong {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .promo-popup-schedule li.promo-slot span,
+        .promo-popup-schedule li.promo-slot:last-child span {
             color: var(--secondary-color);
         }
 

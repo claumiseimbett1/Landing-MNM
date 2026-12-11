@@ -67,12 +67,12 @@
             }
         }
 
-        // Popup promocional (vacacionales)
+        // Popup: nos vemos en enero
         const promoPopup = document.getElementById('promoPopup');
         const promoPopupClose = document.getElementById('promoPopupClose');
         const promoPopupOverlay = document.getElementById('promoPopupOverlay');
         const bubbleHorarios = document.getElementById('bubbleHorarios');
-        const PROMO_POPUP_KEY = 'mnm-promo-popup-dic2026-vacacionales-regular165';
+        const PROMO_POPUP_KEY = 'mnm-popup-ene2027-escuela';
 
         function cerrarPromoPopup() {
             if (!promoPopup) return;
@@ -1038,11 +1038,11 @@
 
         // Configuración del contador de ofertas especiales
         const offerConfig = {
-            enabled: false, // Contador oculto; las promos van en el popup y en #vacacionales
+            enabled: false, // Contador oculto; el aviso va en el popup y en #precios
             startDate: 'auto',
             endDate: '2026-11-05',
-            title: '☀️ ¡YA ABRIMOS VACACIONALES! ☀️',
-            description: 'Diferentes planes. Mar, Jue y Sáb 8:00 AM · Mié y Vie 5:00 PM · Sáb 4:00 PM. Matrícula gratis.'
+            title: 'Nos vemos en enero',
+            description: 'Conoce nuestra escuela de natación en Montería. Precios próximamente.'
         };
 
         // Función para inicializar el contador

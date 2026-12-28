@@ -928,35 +928,6 @@
             textarea.select();
         }
 
-        // Animación de la galería tipo baraja
-        const galleryTrack = document.querySelector('.gallery-track');
-        const cards = document.querySelectorAll('.gallery-card');
-        let currentIndex = 0;
-
-        function updateGallery() {
-            cards.forEach((card, index) => {
-                const offset = index - currentIndex;
-                card.style.transform = `translateX(${offset * 320}px) translateZ(${Math.abs(offset) * -100}px) rotateY(${offset * -15}deg)`;
-                card.style.opacity = Math.abs(offset) > 2 ? '0' : '1';
-            });
-        }
-
-        // Auto-rotar galería
-        setInterval(() => {
-            currentIndex = (currentIndex + 1) % cards.length;
-            updateGallery();
-        }, 3000);
-
-        // Click en las tarjetas de la galería
-        cards.forEach((card, index) => {
-            card.addEventListener('click', () => {
-                currentIndex = index;
-                updateGallery();
-            });
-        });
-
-        updateGallery();
-
         // Optimización para anuncios en móviles
         const announcementsSection = document.querySelector('.announcements');
         const announcementsTrack = document.querySelector('.announcements-track');

@@ -1581,43 +1581,70 @@
         /* Galería Moderna */
         .gallery {
             background: var(--gray-light);
-            overflow: hidden;
+            overflow: visible;
         }
 
         .gallery-container {
             position: relative;
-            height: 400px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            perspective: 1000px;
+            height: auto;
         }
 
         .gallery-track {
             display: flex;
-            gap: 2rem;
-            transform-style: preserve-3d;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .gallery-row {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .gallery-row--alt {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            width: min(100%, 920px);
+            margin: 0 auto;
         }
 
         .gallery-card {
-            width: 300px;
-            height: 350px;
+            width: 100%;
+            height: 230px;
             background: white;
             border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            transition: transform 0.5s, opacity 0.5s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
             cursor: pointer;
+        }
+
+        .gallery-row .gallery-card:nth-child(even) {
+            height: 260px;
+        }
+
+        .gallery-row--alt .gallery-card {
+            height: 250px;
+        }
+
+        .gallery-row--alt .gallery-card:nth-child(odd) {
+            height: 280px;
         }
 
         .gallery-card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.45s ease;
         }
 
         .gallery-card:hover {
-            transform: translateY(-20px) scale(1.05);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 34px rgba(19, 68, 146, 0.22);
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.06);
         }
 
         /* Galería móvil alternativa */
@@ -1672,6 +1699,26 @@
             font-size: 0.9rem;
             margin-top: 1rem;
             font-style: italic;
+        }
+
+        @media (max-width: 1100px) {
+            .gallery-track {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.9rem;
+            }
+
+            .gallery-row,
+            .gallery-row--alt {
+                display: contents;
+            }
+
+            .gallery-card,
+            .gallery-row .gallery-card:nth-child(even),
+            .gallery-row--alt .gallery-card,
+            .gallery-row--alt .gallery-card:nth-child(odd) {
+                height: 210px;
+            }
         }
 
         /* Descargas */
@@ -2721,13 +2768,21 @@
                 animation: slide 5s linear infinite;
             }
 
-            /* Alternar galerías en tablet */
-            .gallery {
-                display: none;
+            .gallery-row,
+            .gallery-row--alt {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                width: 100%;
+            }
+
+            .gallery-card,
+            .gallery-row .gallery-card:nth-child(even),
+            .gallery-row--alt .gallery-card,
+            .gallery-row--alt .gallery-card:nth-child(odd) {
+                height: 210px;
             }
 
             .gallery-mobile {
-                display: block;
+                display: none;
             }
 
             .enrollment-button {
@@ -2770,13 +2825,31 @@
                 height: 35px;
             }
 
-            /* Alternar galerías en móvil */
-            .gallery {
-                display: none;
+            .gallery-track {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.75rem;
+            }
+
+            .gallery-row,
+            .gallery-row--alt {
+                display: contents;
+            }
+
+            .gallery-card,
+            .gallery-row .gallery-card:nth-child(even),
+            .gallery-row--alt .gallery-card,
+            .gallery-row--alt .gallery-card:nth-child(odd) {
+                height: 180px;
+            }
+
+            .gallery-row--alt .gallery-card:last-child {
+                grid-column: span 2;
+                height: 200px;
             }
 
             .gallery-mobile {
-                display: block;
+                display: none;
             }
 
             .gallery-mobile-card {
@@ -4104,7 +4177,9 @@
             .testimonial-card,
             .pricing-card,
             .section-title::after,
-            .gallery-item img {
+            .gallery-item img,
+            .gallery-card,
+            .gallery-card img {
                 opacity: 1 !important;
                 transform: none !important;
                 transition: none !important;

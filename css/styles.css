@@ -1597,14 +1597,14 @@
 
         .gallery-row {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(6, minmax(0, 1fr));
             gap: 1rem;
             align-items: end;
         }
 
         .gallery-row--alt {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            width: 100%;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            width: min(100%, 1040px);
             margin: 0 auto;
         }
 
@@ -2844,8 +2844,8 @@
             }
 
             .gallery-row--alt .gallery-card:last-child {
-                grid-column: auto;
-                height: 180px;
+                grid-column: span 2;
+                height: 200px;
             }
 
             .gallery-mobile {
